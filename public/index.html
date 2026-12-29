@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAFFÈ CREW — Where Every Cup Tells a Story</title>
+  <meta name="description" content="CAFFÈ CREW is an interactive 3D coffee discovery and community voting platform celebrating 12 curated coffee blends.">
+  <meta name="theme-color" content="#21130F">
+
+  <!-- Editorial Typography: Cormorant Garamond (Serif Display) + Plus Jakarta Sans (Clean Sans Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Zero-Build Modular Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Import Map for Three.js ES Modules (Render-ready, zero build step) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <script>
+    document.documentElement.classList.add('js-ready');
+  </script>
+</head>
+<body data-active-section="home">
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading CAFFÈ CREW">
+    <p class="preloader__tagline">A Luxury Coffee Universe</p>
+    <div class="preloader__title">Caffè Crew</div>
+    <div class="preloader__track" aria-hidden="true">
+      <div class="preloader__fill" id="preloader-fill"></div>
+    </div>
+    <span class="preloader__pct" id="preloader-pct">00%</span>
+  </div>
+
+  <!-- Persistent 3D WebGL Stage & Atmospheric Overlays -->
+  <div id="webgl-stage" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Fixed Editorial Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link is-active" href="#home" data-nav-link="home">
+          <span class="nav-link__num">01</span> Home
+        </a>
+        <a class="nav-link" href="#explore" data-nav-link="explore">
+          <span class="nav-link__num">02</span> Explore
+        </a>
+        <a class="nav-link" href="#about" data-nav-link="about">
+          <span class="nav-link__num">03</span> About
+        </a>
+        <a class="nav-link" href="#leaderboard" data-nav-link="leaderboard">
+          <span class="nav-link__num">04</span> Leaderboard
+        </a>
+      </nav>
+
+      <a class="brand-mark" href="#home" data-nav-link="home" aria-label="CAFFÈ CREW Home">
+        <span class="brand-mark__title">Caffè Crew</span>
+        <span class="brand-mark__sub">Where Every Cup Tells a Story</span>
+      </a>
+
+      <div class="header-meta">
+        <div class="status-pill status-pill--desktop" id="status-pill" role="status" aria-live="polite">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span id="status-text">Connecting</span>
+        </div>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+    <a class="mobile-drawer__link" href="#home" data-nav-link="home"><span>01</span> Home</a>
+    <a class="mobile-drawer__link" href="#explore" data-nav-link="explore"><span>02</span> Explore</a>
+    <a class="mobile-drawer__link" href="#about" data-nav-link="about"><span>03</span> About</a>
+    <a class="mobile-drawer__link" href="#leaderboard" data-nav-link="leaderboard"><span>04</span> Leaderboard</a>
+  </aside>
+
+  <!-- Floating Chapter Rail (HOME 11-Scene Journey) -->
+  <nav class="chapter-rail" id="chapter-rail" aria-label="Journey of Coffee chapters">
+    <button class="chapter-rail__btn is-active" type="button" data-chapter-jump="scene-01"><span class="chapter-rail__label">The Seed</span><span>01</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-02"><span class="chapter-rail__label">Germination</span><span>02</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-03"><span class="chapter-rail__label">The Sprout</span><span>03</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-04"><span class="chapter-rail__label">Coffee Tree</span><span>04</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-05"><span class="chapter-rail__label">Cherries</span><span>05</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-06"><span class="chapter-rail__label">Harvesting</span><span>06</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-07"><span class="chapter-rail__label">Extraction</span><span>07</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-08"><span class="chapter-rail__label">Roasting</span><span>08</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-09"><span class="chapter-rail__label">Grinding</span><span>09</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-10"><span class="chapter-rail__label">Final Cup</span><span>10</span><span class="chapter-rail__dot"></span></button>
+    <button class="chapter-rail__btn" type="button" data-chapter-jump="scene-11"><span class="chapter-rail__label">Caffè Crew</span><span>11</span><span class="chapter-rail__dot"></span></button>
+  </nav>
+
+  <!-- Main Four-Section Experience Shell -->
+  <main class="experience">
+    <!-- ================================================================
+         01. HOME — THE JOURNEY OF COFFEE (11 Scroll-Driven Scenes)
+         ================================================================ -->
+    <section id="home" data-page-view="home" class="is-active-page" aria-label="Home — The Journey of Coffee">
+      <div class="home-journey" id="home-journey">
+        <!-- SCENE 1: THE SEED -->
+        <article class="journey-chapter journey-chapter--intro journey-chapter--left" id="scene-01">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card" data-reveal="hero">
+              <span class="chapter-card__index">Scene 01 &mdash; The Seed</span>
+              <h1 class="chapter-card__title">The Journey of Coffee</h1>
+              <p class="chapter-card__quote">&ldquo;Every great cup begins with a single seed.&rdquo;</p>
+              <p class="chapter-card__body">
+                Scroll to follow a single coffee seed as it descends into rich volcanic soil,
+                awakens in darkness, and rises into an aromatic cup.
+              </p>
+              <span class="scroll-cue" style="margin-top: var(--space-2);">
+                <span class="scroll-cue__line" aria-hidden="true"></span>
+                Scroll to begin the journey
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 2: GERMINATION -->
+        <article class="journey-chapter journey-chapter--right" id="scene-02">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 02 &mdash; Germination</span>
+              <h2 class="chapter-card__title">Quiet Awakening</h2>
+              <p class="chapter-card__body">
+                Beneath the surface, moisture softens the seed coat. Pale roots anchor downward
+                into cool earth while a fragile shoot reaches upward toward hidden light.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 3: THE SPROUT -->
+        <article class="journey-chapter journey-chapter--left" id="scene-03">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 03 &mdash; The Sprout</span>
+              <h2 class="chapter-card__title">First Light</h2>
+              <p class="chapter-card__quote">&ldquo;From the earth, something extraordinary grows.&rdquo;</p>
+              <p class="chapter-card__body">
+                Breaking through the dark soil, the young stem unfurls its first pair of emerald
+                leaves as warm morning sunlight warms the horizon.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 4: THE COFFEE TREE -->
+        <article class="journey-chapter journey-chapter--right" id="scene-04">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 04 &mdash; The Coffee Tree</span>
+              <h2 class="chapter-card__title">Canopy &amp; Patience</h2>
+              <p class="chapter-card__body">
+                Over highland seasons, slender stems mature into a sculpted coffee tree.
+                Layered glossy leaves gather mist, shade, and altitude-rich air.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 5: COFFEE CHERRIES -->
+        <article class="journey-chapter journey-chapter--left" id="scene-05">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 05 &mdash; Coffee Cherries</span>
+              <h2 class="chapter-card__title">Blossom to Crimson</h2>
+              <p class="chapter-card__body">
+                Fragrant cream blossoms give way to clusters of glossy crimson cherries,
+                ripening slowly along every branch until their sugars peak.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 6: HARVESTING -->
+        <article class="journey-chapter journey-chapter--right" id="scene-06">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 06 &mdash; Harvesting</span>
+              <h2 class="chapter-card__title">Selected by Hand</h2>
+              <p class="chapter-card__body">
+                At full ripeness, each cherry is gathered delicately into woven harvest
+                baskets—timing the moment flavor becomes promise.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 7: BEAN EXTRACTION -->
+        <article class="journey-chapter journey-chapter--left" id="scene-07">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 07 &mdash; Bean Extraction</span>
+              <h2 class="chapter-card__title">The Twin Seeds</h2>
+              <p class="chapter-card__body">
+                Outer fruit falls away to reveal pale green parchment beans—holding the
+                terroir, acidity, and floral notes of their origin.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 8: ROASTING -->
+        <article class="journey-chapter journey-chapter--right" id="scene-08">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 08 &mdash; Roasting</span>
+              <h2 class="chapter-card__title">Alchemy of Fire</h2>
+              <p class="chapter-card__body">
+                Inside warm amber heat, rotating beans deepen from pale sage to cinnamon
+                and dark chocolate as aromatic smoke curls into the air.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 9: GRINDING -->
+        <article class="journey-chapter journey-chapter--left" id="scene-09">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 09 &mdash; Grinding</span>
+              <h2 class="chapter-card__title">Fine Precision</h2>
+              <p class="chapter-card__body">
+                Roasted beans pass through precision burrs, cascading into fragrant dark
+                coffee grounds ready to meet hot water.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 10: THE FINAL CUP -->
+        <article class="journey-chapter journey-chapter--right" id="scene-10">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card">
+              <span class="chapter-card__index">Scene 10 &mdash; The Final Cup</span>
+              <h2 class="chapter-card__title">Warmth &amp; Aroma</h2>
+              <p class="chapter-card__quote">&ldquo;Every bean has a story. Every cup has a soul.&rdquo;</p>
+              <p class="chapter-card__body">
+                Golden crema crowns the porcelain rim as steam rises gently through the light—
+                the culmination of soil, rain, flame, and craft.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SCENE 11: BRAND REVEAL -->
+        <article class="journey-chapter journey-chapter--reveal journey-chapter--center" id="scene-11">
+          <div class="journey-chapter__inner">
+            <div class="chapter-card chapter-card--reveal">
+              <span class="chapter-card__index">Scene 11 &mdash; Caffè Crew</span>
+              <h2 class="chapter-card__title">Welcome to Caffè Crew.</h2>
+              <p class="chapter-card__subtitle">Discover. Vote. Celebrate Coffee.</p>
+              <div class="chapter-card__cta">
+                <a class="btn btn--primary" href="#explore" data-home-cta="explore" data-magnetic>
+                  EXPLORE COFFEES <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <a class="btn btn--ghost" href="#leaderboard" data-home-cta="leaderboard" data-magnetic>
+                  VIEW TOP 5
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Community Statistics (Live API Data Only) -->
+      <div class="home-band" id="home-stats" aria-labelledby="stats-title">
+        <div class="home-band__inner">
+          <header class="stage__header" data-reveal="scroll">
+            <div class="stage__titles">
+              <span class="eyebrow">Live Community Telemetry</span>
+              <h2 id="stats-title">Crafted by <em>every vote</em></h2>
+              <p>All figures are calculated directly from live server records with zero hardcoded data.</p>
+            </div>
+          </header>
+
+          <div class="stats-grid" data-reveal="scroll">
+            <div class="stat-tile">
+              <span class="stat-tile__label">Total Coffee Blends</span>
+              <span class="stat-tile__value" id="stat-total-blends">12</span>
+              <span class="stat-tile__note">Curated regional roasts in the catalog.</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile__label">Total Votes Submitted</span>
+              <span class="stat-tile__value" id="stat-total-votes">&mdash;</span>
+              <span class="stat-tile__note">Live cumulative count across all 12 blends.</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile__label">Community Participants</span>
+              <span class="stat-tile__value" id="stat-participants">&mdash;</span>
+              <span class="stat-tile__note" id="stat-participants-note">Unique voter IDs recorded in server votes.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 5 Leaderboard Preview (Live GET /api/leaderboard) -->
+      <div class="home-band" id="home-top5" aria-labelledby="home-top5-title">
+        <div class="home-band__inner">
+          <header class="stage__header" data-reveal="scroll">
+            <div class="stage__titles">
+              <span class="eyebrow">Hall of Fame Preview</span>
+              <h2 id="home-top5-title">The community&rsquo;s <em>Top 5</em></h2>
+            </div>
+            <a class="btn btn--ghost" href="#leaderboard" data-home-cta="leaderboard" data-magnetic>
+              VIEW FULL LEADERBOARD <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </header>
+
+          <ol class="top5-list" id="home-top5-list" data-reveal="scroll"></ol>
+
+          <div class="home-band__footer">
+            <p class="stat-tile__note" id="home-top5-note">Loading live rankings from GET /api/leaderboard?limit=5&hellip;</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02. EXPLORE — The Virtual Coffee Museum
+         ================================================================ -->
+    <section class="museum-section" id="explore" data-page-view="explore" aria-labelledby="explore-title">
+      <div class="museum-inner">
+        <!-- Grand Architectural Entrance -->
+        <header class="museum-entrance" data-reveal="scroll">
+          <span class="eyebrow">02 &mdash; The Virtual Coffee Museum</span>
+          <h2 class="museum-entrance__title" id="explore-title">THE WORLD OF COFFEE</h2>
+          <p class="museum-entrance__sub">Every blend tells a different story. Discover yours.</p>
+          <div class="museum-entrance__meta">
+            <span>12 Curated Exhibits</span>
+            <span>One Vote Per Blend</span>
+            <span>Live Community Counts</span>
+          </div>
+        </header>
+
+        <!-- Sticky Roast Filter Bar -->
+        <div class="museum-controls" role="region" aria-label="Filter coffee exhibits by roast">
+          <div class="filter-pills">
+            <button class="filter-pill is-active" type="button" data-roast-filter="all" aria-pressed="true">All Blends</button>
+            <button class="filter-pill" type="button" data-roast-filter="light" aria-pressed="false">Light Roast</button>
+            <button class="filter-pill" type="button" data-roast-filter="medium" aria-pressed="false">Medium Roast</button>
+            <button class="filter-pill" type="button" data-roast-filter="dark" aria-pressed="false">Dark Roast</button>
+          </div>
+          <span class="museum-controls__count" id="museum-filter-count">Loading exhibits&hellip;</span>
+        </div>
+
+        <!-- Staggered Exhibition Corridor (hydrated strictly from GET /api/coffees) -->
+        <div class="museum-corridor" id="museum-corridor" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03. ABOUT — The Art of Coffee
+         ================================================================ -->
+    <section class="about-section" id="about" data-page-view="about" aria-labelledby="about-title">
+      <div class="about-inner">
+        <!-- SECTION 1 — OUR STORY -->
+        <div class="about-block" data-reveal="scroll">
+          <div class="about-copy">
+            <span class="eyebrow">03 &mdash; Our Story</span>
+            <h2 class="about-copy__title" id="about-title">More Than Coffee. A Shared <em>Passion</em>.</h2>
+            <p class="about-copy__body">
+              Caffè Crew is a community-driven platform created to bring coffee lovers together
+              through discovery and voting. Every cup holds the patience of its origin, the warmth
+              of the roast, and the shared curiosity of people who savour craft.
+            </p>
+          </div>
+          <div class="about-art" data-parallax="18" aria-hidden="true">
+            <div class="crema-art">
+              <span class="crema-ring crema-ring--1"></span>
+              <span class="crema-ring crema-ring--2"></span>
+              <span class="crema-ring crema-ring--3"></span>
+            </div>
+          </div>
+        </div>
+
+        <hr class="hairline-rule" aria-hidden="true">
+
+        <!-- SECTION 2 — OUR PURPOSE -->
+        <div class="about-block about-block--reverse" data-reveal="scroll">
+          <div class="about-copy">
+            <span class="eyebrow">Our Purpose</span>
+            <h2 class="about-copy__title">Every Blend Deserves to Be <em>Discovered</em>.</h2>
+            <p class="about-copy__body">
+              Different coffee blends carry distinct origins, aromas, roasting styles, and flavour
+              profiles. From delicate floral light roasts to deep bittersweet dark roasts,
+              Caffè Crew gives everyone a refined way to explore these nuances and celebrate their favourites.
+            </p>
+          </div>
+          <div class="about-art" data-parallax="20" aria-hidden="true">
+            <div class="harvest-art">
+              <span class="float-bean float-bean--1"></span>
+              <span class="float-bean float-bean--2"></span>
+              <span class="float-bean float-bean--3"></span>
+              <span class="float-cherry float-cherry--1"></span>
+              <span class="float-cherry float-cherry--2"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3 — HOW IT WORKS -->
+        <div class="how-section" data-reveal="scroll">
+          <header class="stage__header">
+            <div class="stage__titles">
+              <span class="eyebrow">How It Works</span>
+              <h2 class="about-copy__title">Three steps to <em>celebrate</em> craft</h2>
+            </div>
+          </header>
+
+          <div class="how-grid">
+            <button class="how-step is-active" type="button" data-how-step="1">
+              <span class="how-step__num">01</span>
+              <span class="how-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+              </span>
+              <h3 class="how-step__title">Discover</h3>
+              <p class="how-step__desc">Explore 12 unique coffee blends inside the Virtual Coffee Museum, complete with origins, roast profiles, and tasting notes.</p>
+            </button>
+
+            <button class="how-step" type="button" data-how-step="2">
+              <span class="how-step__num">02</span>
+              <span class="how-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+              </span>
+              <h3 class="how-step__title">Vote</h3>
+              <p class="how-step__desc">Choose your favourite coffee. Each browser can vote once for each coffee, saved securely by the Express backend.</p>
+            </button>
+
+            <button class="how-step" type="button" data-how-step="3">
+              <span class="how-step__num">03</span>
+              <span class="how-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path></svg>
+              </span>
+              <h3 class="how-step__title">Celebrate</h3>
+              <p class="how-step__desc">Watch the community leaderboard evolve in real time as votes arrive and tied blends share their earned rank.</p>
+            </button>
+          </div>
+        </div>
+
+        <hr class="hairline-rule" aria-hidden="true">
+
+        <!-- SECTION 4 — THE COMMUNITY -->
+        <div class="about-block" data-reveal="scroll">
+          <div class="about-copy">
+            <span class="eyebrow">The Community</span>
+            <h2 class="about-copy__title">Different Tastes. One <em>Community</em>.</h2>
+            <p class="about-copy__body">
+              Every palate tells a story—bright citrus mornings, nutty afternoon pour-overs,
+              and bold midnight filter kaapi. Together, individual votes shape a living portrait
+              of what our community loves most.
+            </p>
+          </div>
+          <div class="about-art" data-parallax="16" aria-hidden="true">
+            <div class="community-art">
+              <div class="constellation-orbit constellation-orbit--outer">
+                <span class="constellation-node constellation-node--a"></span>
+                <span class="constellation-node constellation-node--b"></span>
+              </div>
+              <div class="constellation-orbit constellation-orbit--inner">
+                <span class="constellation-node constellation-node--c"></span>
+                <span class="constellation-node constellation-node--d"></span>
+              </div>
+              <div class="constellation-core"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5 — THE LEADERBOARD -->
+        <div class="about-block about-block--reverse" data-reveal="scroll">
+          <div class="about-copy">
+            <span class="eyebrow">How Rankings Work</span>
+            <h2 class="about-copy__title">Fair, live, and <em>transparent</em>.</h2>
+            <p class="about-copy__body">
+              The leaderboard ranks coffees according to their total community votes. The five
+              most-voted coffees appear in the Top 5. Coffees with equal vote counts share the
+              same ranking—just like a true hall of fame (1, 2, 2, 4).
+            </p>
+          </div>
+          <div class="mini-board" aria-label="Live miniature Top 5 leaderboard preview">
+            <div class="mini-board__head">
+              <span>Live Top 5 Preview</span>
+              <span>Shared Tie Ranks</span>
+            </div>
+            <ol class="mini-board__list" id="about-mini-board"></ol>
+          </div>
+        </div>
+
+        <!-- SECTION 6 — JOIN THE CREW -->
+        <div class="join-crew" data-reveal="scroll">
+          <span class="eyebrow">Join the Crew</span>
+          <h2 class="join-crew__title">Your Favourite Cup Is Waiting.</h2>
+          <p class="join-crew__sub">Discover new blends. Cast your vote. Become part of the crew.</p>
+          <a class="btn btn--primary" href="#explore" data-about-cta="explore" data-magnetic style="margin-top: var(--space-3);">
+            EXPLORE COFFEES <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. LEADERBOARD — The Coffee Hall of Fame
+         ================================================================ -->
+    <section class="hall-section" id="leaderboard" data-page-view="leaderboard" aria-labelledby="leaderboard-title">
+      <div class="hall-inner">
+        <header class="hall-header" data-reveal="scroll">
+          <span class="eyebrow">04 &mdash; The Coffee Hall of Fame</span>
+          <h2 class="hall-header__title" id="leaderboard-title">THE COMMUNITY&rsquo;S FAVOURITES</h2>
+          <p class="hall-header__sub">Five blends. Countless votes. One community.</p>
+        </header>
+
+        <!-- Five Symmetrical Stepped Podiums (hydrated live from GET /api/leaderboard) -->
+        <div class="podium-stage" id="hall-podium-stage" data-reveal="scroll" aria-live="polite"></div>
+
+        <!-- Full 12-Coffee Ranked List -->
+        <div class="hall-list-wrap" data-reveal="scroll">
+          <header class="stage__header">
+            <div class="stage__titles">
+              <span class="eyebrow">Complete Standings</span>
+              <h3 class="about-copy__title" style="font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);">All 12 <em>ranked</em> blends</h3>
+            </div>
+            <a class="btn btn--primary" href="#explore" data-hall-cta="explore" data-magnetic>
+              Vote in Explore <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </header>
+
+          <ol class="hall-list" id="hall-full-list" aria-live="polite"></ol>
+          <p class="stat-tile__note" id="hall-status-note">Loading live standings from GET /api/leaderboard&hellip;</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>CAFFÈ CREW &mdash; Where Every Cup Tells a Story</span>
+      <span>Node.js &middot; Express &middot; Three.js &middot; GSAP</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Exhibit Detail Modal -->
+  <div class="exhibit-modal" id="exhibit-modal" role="dialog" aria-modal="true" aria-labelledby="exhibit-modal-title" aria-hidden="true">
+    <div class="exhibit-modal__dialog">
+      <div class="exhibit-modal__topbar">
+        <button class="btn btn--ghost" id="exhibit-modal-back" type="button">
+          &larr; Back to Museum
+        </button>
+        <button class="exhibit-modal__close" id="exhibit-modal-close" type="button" aria-label="Close exhibit detail">&times;</button>
+      </div>
+
+      <div class="exhibit-modal__grid">
+        <div class="exhibit-modal__visual exhibit-visual--medium" id="exhibit-modal-visual" aria-hidden="true">
+          <span class="exhibit-visual__bean"></span>
+          <span class="exhibit-visual__plinth"></span>
+        </div>
+
+        <div class="exhibit-modal__body">
+          <div id="exhibit-modal-badge"></div>
+          <h2 class="exhibit-modal__title" id="exhibit-modal-title">Coffee Exhibit</h2>
+          <p class="exhibit-info__origin" id="exhibit-modal-origin">&mdash;</p>
+
+          <div class="exhibit-specs">
+            <div>
+              <div class="exhibit-spec__label">Flavour Profile</div>
+              <div class="exhibit-spec__value" id="exhibit-modal-profile">&mdash;</div>
+            </div>
+            <div>
+              <div class="exhibit-spec__label">Tasting Notes</div>
+              <div class="exhibit-spec__value" id="exhibit-modal-notes">&mdash;</div>
+            </div>
+            <div>
+              <div class="exhibit-spec__label">Price per 250g</div>
+              <div class="exhibit-spec__value" id="exhibit-modal-price">&mdash;</div>
+            </div>
+            <div>
+              <div class="exhibit-spec__label">Current Votes</div>
+              <div class="exhibit-spec__value" id="exhibit-modal-votes">&mdash;</div>
+            </div>
+          </div>
+
+          <div class="exhibit-modal__vote-row">
+            <button class="btn btn--primary" id="exhibit-modal-vote-btn" type="button">
+              Vote for This Coffee
+            </button>
+          </div>
+          <p class="exhibit-modal__feedback" id="exhibit-modal-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="exhibit-modal__nav">
+        <button class="btn btn--ghost" id="exhibit-modal-prev" type="button">&larr; Previous Exhibit</button>
+        <button class="btn btn--ghost" id="exhibit-modal-next" type="button">Next Exhibit &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <!-- Application Entry Module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

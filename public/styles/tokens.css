@@ -1,0 +1,90 @@
+/* ==========================================================================
+   CAFFÈ CREW — Design Tokens
+   Canonical palette, typography, elevation, rhythm & motion curves
+   ========================================================================== */
+
+:root {
+  /* ---- Brand Color Palette (Canonical) ---- */
+  --color-espresso: #21130f;       /* Deep Espresso — primary canvas & ink on cream */
+  --color-chocolate: #382219;      /* Dark Chocolate — elevated dark surfaces */
+  --color-coffee: #69432e;         /* Coffee Brown — secondary depth & medium roast */
+  --color-caramel: #b77a45;        /* Caramel — warm glow, active accents, highlights */
+  --color-cream: #f3e5d0;          /* Warm Cream — primary light text & editorial bands */
+  --color-gold: #d6ad72;           /* Champagne Gold — hairlines, labels, metallic trim */
+  --color-sage: #89916b;           /* Muted Sage — botanical origin & live indicator */
+
+  /* ---- Derived Translucent Tokens ---- */
+  --gold-hairline: rgba(214, 173, 114, 0.28);
+  --gold-hairline-strong: rgba(214, 173, 114, 0.56);
+  --cream-muted: rgba(243, 229, 208, 0.72);
+  --cream-soft: rgba(243, 229, 208, 0.10);
+  --espresso-glass: rgba(33, 19, 15, 0.68);
+  --chocolate-glass: rgba(56, 34, 25, 0.52);
+  --caramel-glow: rgba(183, 122, 69, 0.24);
+  --sage-soft: rgba(137, 145, 107, 0.18);
+
+  /* ---- Roast Semantic Mapping ---- */
+  --roast-light: #d6ad72;
+  --roast-medium: #b77a45;
+  --roast-dark: #69432e;
+
+  /* ---- Typography ---- */
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Fluid Editorial Scale */
+  --text-xs: clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);      /* 11–12px micro labels */
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);     /* 13–14px metadata */
+  --text-base: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);   /* 15–17px body */
+  --text-lg: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);      /* 18–22px lead */
+  --text-xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);          /* 24–36px card/sub titles */
+  --text-2xl: clamp(2.15rem, 1.6rem + 2.4vw, 3.75rem);         /* 34–60px section titles */
+  --text-hero: clamp(3rem, 2rem + 4.8vw, 6.25rem);             /* 48–100px hero display */
+
+  --tracking-tight: -0.025em;
+  --tracking-editorial: 0.16em;
+  --tracking-wide: 0.24em;
+
+  /* ---- Spacing & Layout ---- */
+  --container-max: 1380px;
+  --nav-height: 82px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-arch: 999px 999px 12px 12px;
+  --radius-pill: 999px;
+
+  /* ---- Elevation & Shadows ---- */
+  --shadow-vitrine: 0 28px 64px -24px rgba(10, 5, 3, 0.72), inset 0 1px 0 rgba(214, 173, 114, 0.22);
+  --shadow-pedestal: 0 36px 80px -20px rgba(0, 0, 0, 0.78);
+  --shadow-glow: 0 0 48px rgba(183, 122, 69, 0.22);
+
+  /* ---- Motion ---- */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 220ms;
+  --duration-med: 480ms;
+  --duration-slow: 900ms;
+
+  /* ---- Layer Stack ---- */
+  --z-canvas: 0;
+  --z-vignette: 1;
+  --z-grain: 2;
+  --z-content: 10;
+  --z-nav: 50;
+  --z-drawer: 60;
+  --z-toast: 80;
+  --z-preloader: 100;
+}

@@ -1,0 +1,424 @@
+/* ==========================================================================
+   CAFFÈ CREW — HOME: The 11-Scene Journey of Coffee
+   ========================================================================== */
+
+.home-journey {
+  position: relative;
+  width: 100%;
+}
+
+/* Sticky Chapter Progress Rail (Desktop) */
+.chapter-rail {
+  position: fixed;
+  right: clamp(1rem, 2.2vw, 2.25rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: calc(var(--z-nav) - 1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-med) var(--ease-editorial);
+}
+
+.chapter-rail.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chapter-rail__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: transparent;
+  border: 0;
+  padding: 0.15rem 0;
+  cursor: pointer;
+  color: rgba(243, 229, 208, 0.42);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.chapter-rail__dot {
+  width: 16px;
+  height: 1px;
+  background: var(--gold-hairline);
+  transition: width var(--duration-fast) var(--ease-editorial), background-color var(--duration-fast) ease;
+}
+
+.chapter-rail__btn:hover,
+.chapter-rail__btn.is-active {
+  color: var(--color-cream);
+}
+
+.chapter-rail__btn.is-active .chapter-rail__dot {
+  width: 32px;
+  background: var(--color-gold);
+}
+
+.chapter-rail__label {
+  display: none;
+}
+
+.chapter-rail__btn.is-active .chapter-rail__label {
+  display: inline;
+  color: var(--color-gold);
+}
+
+/* Individual Scroll Chapters (01 - 11) */
+.journey-chapter {
+  position: relative;
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--nav-height) + var(--space-5)) var(--space-7);
+  padding-inline: var(--gutter);
+}
+
+.journey-chapter--intro {
+  min-height: 98svh;
+}
+
+.journey-chapter--reveal {
+  min-height: 96svh;
+  justify-content: center;
+  text-align: center;
+}
+
+.journey-chapter__inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+}
+
+.journey-chapter--left .journey-chapter__inner {
+  justify-content: flex-start;
+}
+
+.journey-chapter--right .journey-chapter__inner {
+  justify-content: flex-end;
+}
+
+.journey-chapter--center .journey-chapter__inner {
+  justify-content: center;
+}
+
+.chapter-card {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(214, 173, 114, 0.16);
+  background: linear-gradient(145deg, rgba(33, 19, 15, 0.66) 0%, rgba(26, 14, 10, 0.44) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 56px -24px rgba(0, 0, 0, 0.72);
+}
+
+.chapter-card--reveal {
+  max-width: 680px;
+  align-items: center;
+  padding: clamp(2rem, 5vw, 3.75rem);
+  border-color: var(--gold-hairline-strong);
+  background: radial-gradient(circle at 50% 0%, rgba(183, 122, 69, 0.16), rgba(33, 19, 15, 0.78) 68%);
+}
+
+.chapter-card__index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.chapter-card__index::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gold-hairline-strong);
+}
+
+.chapter-card--reveal .chapter-card__index::before {
+  display: none;
+}
+
+.chapter-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.4rem + 1.9vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.06;
+  color: var(--color-cream);
+}
+
+.chapter-card--reveal .chapter-card__title {
+  font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.75rem);
+}
+
+.chapter-card__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+  color: var(--color-gold);
+  line-height: 1.35;
+}
+
+.chapter-card__body {
+  font-size: var(--text-sm);
+  color: var(--cream-muted);
+  line-height: 1.65;
+}
+
+.chapter-card__subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-cream);
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+.chapter-card__cta {
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---- Community Statistics Band ---- */
+.home-band {
+  position: relative;
+  padding-block: var(--space-8);
+  padding-inline: var(--gutter);
+  background: linear-gradient(180deg, rgba(33, 19, 15, 0.72) 0%, rgba(28, 16, 12, 0.92) 100%);
+  border-top: 1px solid var(--gold-hairline);
+}
+
+.home-band__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.stat-tile {
+  position: relative;
+  padding: var(--space-6) var(--space-5);
+  border-top: 1px solid var(--gold-hairline-strong);
+  border-bottom: 1px solid var(--gold-hairline);
+  background: linear-gradient(160deg, rgba(56, 34, 25, 0.34) 0%, rgba(33, 19, 15, 0.5) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-tile__label {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.stat-tile__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 2rem + 2.2vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cream);
+}
+
+.stat-tile__note {
+  font-size: var(--text-xs);
+  color: var(--cream-muted);
+}
+
+/* ---- Top 5 Leaderboard Preview ---- */
+.top5-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.top5-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gold-hairline);
+  border-top: 2px solid var(--color-gold);
+  background: linear-gradient(170deg, rgba(56, 34, 25, 0.58) 0%, rgba(33, 19, 15, 0.8) 100%);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-vitrine);
+  transition: transform var(--duration-med) var(--ease-editorial), border-color var(--duration-med) var(--ease-editorial);
+}
+
+.top5-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-gold);
+}
+
+.top5-card--rank-1 {
+  border-top-width: 3px;
+  border-color: var(--gold-hairline-strong);
+  background: linear-gradient(170deg, rgba(105, 67, 46, 0.48) 0%, rgba(33, 19, 15, 0.88) 100%);
+}
+
+.top5-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top5-card__rank {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 500;
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+/* Tactile Procedural Blend Medallion (reflects roast level, zero broken images) */
+.top5-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid rgba(214, 173, 114, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top5-card__media--light {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(243, 229, 208, 0.28), transparent 55%),
+    linear-gradient(135deg, #b77a45 0%, #69432e 100%);
+}
+
+.top5-card__media--medium {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(214, 173, 114, 0.22), transparent 55%),
+    linear-gradient(135deg, #7c4d2d 0%, #382219 100%);
+}
+
+.top5-card__media--dark {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(183, 122, 69, 0.2), transparent 55%),
+    linear-gradient(135deg, #4b2c1d 0%, #21130f 100%);
+}
+
+.top5-card__bean-glyph {
+  width: 34px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(33, 19, 15, 0.55);
+  border: 1px solid rgba(214, 173, 114, 0.45);
+  position: relative;
+  transform: rotate(-18deg);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.top5-card__bean-glyph::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  bottom: 14%;
+  width: 1.5px;
+  background: var(--color-gold);
+  opacity: 0.65;
+  transform: translateX(-50%) rotate(8deg);
+  border-radius: 99px;
+}
+
+.top5-card__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.18;
+  color: var(--color-cream);
+}
+
+.top5-card__meta {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(214, 173, 114, 0.16);
+}
+
+.top5-card__votes {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.top5-card__roast {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+}
+
+.home-band__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .top5-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .chapter-rail {
+    display: none;
+  }
+
+  .journey-chapter {
+    min-height: 70svh;
+  }
+
+  .journey-chapter--left .journey-chapter__inner,
+  .journey-chapter--right .journey-chapter__inner {
+    justify-content: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top5-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .top5-list {
+    grid-template-columns: 1fr;
+  }
+}
